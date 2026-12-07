@@ -1,12 +1,14 @@
-import './App.css'
+import "./App.css";
+import Sidebar from "./components/Sidebar";
+import Editor from "./components/Editor";
 
 function App() {
   return (
-    <main>
-      <aside className="sidebar">Sidebar</aside>
-      <section className="editor-area">Editor area</section>
-    </main>
-  )
+    <div className="app-layout">
+      <Sidebar />
+      <Editor />
+    </div>
+  );
 }
 
-export default App
+export default App;
