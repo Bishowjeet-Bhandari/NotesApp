@@ -1,10 +1,8 @@
-const mongoose = require('mongoose')
+import mongoose from 'mongoose'
 
-const connectDatabase = async () => {
+const connectDatabase = async (): Promise<void> => {
   const connectionString = process.env.MONGODB_URI
 
-  // Keeping the API runnable before Atlas is configured lets us validate the
-  // frontend/backend connection during this first phase.
   if (!connectionString) {
     console.warn('MONGODB_URI is not set; starting without a database connection.')
     return
@@ -14,9 +12,10 @@ const connectDatabase = async () => {
     await mongoose.connect(connectionString)
     console.log('Connected to MongoDB')
   } catch (error) {
-    console.error('MongoDB connection failed:', error.message)
+    const message = error instanceof Error ? error.message : 'Unknown connection error'
+    console.error('MongoDB connection failed:', message)
     process.exit(1)
   }
 }
 
-module.exports = connectDatabase
+export default connectDatabase
