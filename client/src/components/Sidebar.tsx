@@ -1,10 +1,14 @@
 import SidebarNavigation from "./SidebarNavigation";
 
-function Sidebar() {
+type SidebarProps = {
+  onNewNote: ()=> void;
+}
+
+function Sidebar({onNewNote }:SidebarProps) {
   return (
       <aside className="sidebar">
         <h1>NoteSpace</h1>
-        <SidebarNavigation />
+        <SidebarNavigation onNewNote={onNewNote}/>
       </aside>
   );
 }
