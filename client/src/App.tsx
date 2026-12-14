@@ -8,8 +8,8 @@ function App() {
   const initialNotes: Note[] = [
     {
       id: "welcome-note",
-      title: "Welcome to NoteSpace",
-      content: "Start writing your thoughts here.",
+      title: "",
+      content: "",
     },
   ];
   const [notes, setNotes] = useState<Note[]>(initialNotes);
@@ -45,7 +45,7 @@ function App() {
   const handleNewNote = () => {
     const newNote: Note = {
       id: crypto.randomUUID(),
-      title: "Untitled",
+      title: "",
       content: "",
     };
     setNotes((previousNotes) => {
@@ -56,7 +56,7 @@ function App() {
 
   return (
     <div className="app-layout">
-      <Sidebar onNewNote={handleNewNote} />
+      <Sidebar notes = {notes} activeNoteID= {activeNoteID} onSelectNote={setActiveNoteID} onNewNote={handleNewNote} />
       <Editor
         note={activeNote}
         onTitleChange={handleTitleChange}

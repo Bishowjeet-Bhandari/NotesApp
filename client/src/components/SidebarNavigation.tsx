@@ -5,9 +5,9 @@ type SidebarNavigationProps = {
 function SidebarNavigation({onNewNote}: SidebarNavigationProps) {
   return (
     <nav>
-        <button type = "button" className="new-note" onClick={onNewNote}> +New Note </button>
-        <button type = "button" className="search"> Search </button>
-        <button type = "button" className="all-notes"> All notes </button>
+        <button type = "button" className="sidebar-button" onClick={onNewNote}> +New Note </button>
+        <button type = "button" className="sidebar-button"> Search </button>
+        <button type = "button" className="sidebar-button"> All notes </button>
     </nav>
   );
 }

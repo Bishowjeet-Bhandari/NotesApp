@@ -31,15 +31,15 @@
   resize:vertical;
 }
 
-.sidebar nav{
+.sidebar nav, 
+.note-list{
 display:flex;
 flex-direction: column;
 gap:6px;
 }
 
-.new-note,
-.search,
-.all-notes{
+.sidebar-button,
+.added-note{
   padding:10px;
   border:none;
   background-color: white;
@@ -48,8 +48,7 @@ gap:6px;
   border-radius:6px;
 }
 
-.new-note:hover,
-.search:hover,
-.all-notes:hover{
+.sidebar-button:hover,
+.added-note:hover{
   background-color: antiquewhite;
 }
